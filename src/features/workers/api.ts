@@ -5,6 +5,7 @@ import {
 	type UseMutationResult,
 	type UseQueryResult,
 } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import type { Worker, WorkerInput } from "@/features/workers/types";
 import { invalidateEntities, queryKeys, type ApiResponse } from "@/lib/api";
 import apiClient from "@/lib/axios";
@@ -59,10 +60,14 @@ export const useCreateWorker = (): UseMutationResult<
 	WorkerInput
 > => {
 	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
 	return useMutation({
 		mutationFn: createWorker,
-		onSuccess: () => invalidateEntities(queryClient),
+		onSuccess: async () => {
+			await invalidateEntities(queryClient);
+			await navigate({ to: "/workers" });
+		},
 	});
 };
 
@@ -72,10 +77,14 @@ export const useUpdateWorker = (): UseMutationResult<
 	{ id: number; data: Partial<WorkerInput> }
 > => {
 	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
 	return useMutation({
 		mutationFn: updateWorker,
-		onSuccess: () => invalidateEntities(queryClient),
+		onSuccess: async () => {
+			await invalidateEntities(queryClient);
+			await navigate({ to: "/workers" });
+		},
 	});
 };
 

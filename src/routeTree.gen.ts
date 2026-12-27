@@ -10,33 +10,155 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkersIndexRouteImport } from './routes/workers.index'
+import { Route as WorkTypesIndexRouteImport } from './routes/work-types.index'
+import { Route as CompletedWorksIndexRouteImport } from './routes/completed-works.index'
+import { Route as WorkersNewRouteImport } from './routes/workers.new'
+import { Route as WorkersWorkerIdRouteImport } from './routes/workers/$workerId'
+import { Route as WorkTypesNewRouteImport } from './routes/work-types.new'
+import { Route as WorkTypesWorkTypeIdRouteImport } from './routes/work-types/$workTypeId'
+import { Route as CompletedWorksNewRouteImport } from './routes/completed-works.new'
+import { Route as CompletedWorksCompletedWorkIdRouteImport } from './routes/completed-works/$completedWorkId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkersIndexRoute = WorkersIndexRouteImport.update({
+  id: '/workers/',
+  path: '/workers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkTypesIndexRoute = WorkTypesIndexRouteImport.update({
+  id: '/work-types/',
+  path: '/work-types/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompletedWorksIndexRoute = CompletedWorksIndexRouteImport.update({
+  id: '/completed-works/',
+  path: '/completed-works/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkersNewRoute = WorkersNewRouteImport.update({
+  id: '/workers/new',
+  path: '/workers/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkersWorkerIdRoute = WorkersWorkerIdRouteImport.update({
+  id: '/workers/$workerId',
+  path: '/workers/$workerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkTypesNewRoute = WorkTypesNewRouteImport.update({
+  id: '/work-types/new',
+  path: '/work-types/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkTypesWorkTypeIdRoute = WorkTypesWorkTypeIdRouteImport.update({
+  id: '/work-types/$workTypeId',
+  path: '/work-types/$workTypeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompletedWorksNewRoute = CompletedWorksNewRouteImport.update({
+  id: '/completed-works/new',
+  path: '/completed-works/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompletedWorksCompletedWorkIdRoute =
+  CompletedWorksCompletedWorkIdRouteImport.update({
+    id: '/completed-works/$completedWorkId',
+    path: '/completed-works/$completedWorkId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/completed-works/$completedWorkId': typeof CompletedWorksCompletedWorkIdRoute
+  '/completed-works/new': typeof CompletedWorksNewRoute
+  '/work-types/$workTypeId': typeof WorkTypesWorkTypeIdRoute
+  '/work-types/new': typeof WorkTypesNewRoute
+  '/workers/$workerId': typeof WorkersWorkerIdRoute
+  '/workers/new': typeof WorkersNewRoute
+  '/completed-works/': typeof CompletedWorksIndexRoute
+  '/work-types/': typeof WorkTypesIndexRoute
+  '/workers/': typeof WorkersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/completed-works/$completedWorkId': typeof CompletedWorksCompletedWorkIdRoute
+  '/completed-works/new': typeof CompletedWorksNewRoute
+  '/work-types/$workTypeId': typeof WorkTypesWorkTypeIdRoute
+  '/work-types/new': typeof WorkTypesNewRoute
+  '/workers/$workerId': typeof WorkersWorkerIdRoute
+  '/workers/new': typeof WorkersNewRoute
+  '/completed-works': typeof CompletedWorksIndexRoute
+  '/work-types': typeof WorkTypesIndexRoute
+  '/workers': typeof WorkersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/completed-works/$completedWorkId': typeof CompletedWorksCompletedWorkIdRoute
+  '/completed-works/new': typeof CompletedWorksNewRoute
+  '/work-types/$workTypeId': typeof WorkTypesWorkTypeIdRoute
+  '/work-types/new': typeof WorkTypesNewRoute
+  '/workers/$workerId': typeof WorkersWorkerIdRoute
+  '/workers/new': typeof WorkersNewRoute
+  '/completed-works/': typeof CompletedWorksIndexRoute
+  '/work-types/': typeof WorkTypesIndexRoute
+  '/workers/': typeof WorkersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/completed-works/$completedWorkId'
+    | '/completed-works/new'
+    | '/work-types/$workTypeId'
+    | '/work-types/new'
+    | '/workers/$workerId'
+    | '/workers/new'
+    | '/completed-works/'
+    | '/work-types/'
+    | '/workers/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/completed-works/$completedWorkId'
+    | '/completed-works/new'
+    | '/work-types/$workTypeId'
+    | '/work-types/new'
+    | '/workers/$workerId'
+    | '/workers/new'
+    | '/completed-works'
+    | '/work-types'
+    | '/workers'
+  id:
+    | '__root__'
+    | '/'
+    | '/completed-works/$completedWorkId'
+    | '/completed-works/new'
+    | '/work-types/$workTypeId'
+    | '/work-types/new'
+    | '/workers/$workerId'
+    | '/workers/new'
+    | '/completed-works/'
+    | '/work-types/'
+    | '/workers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompletedWorksCompletedWorkIdRoute: typeof CompletedWorksCompletedWorkIdRoute
+  CompletedWorksNewRoute: typeof CompletedWorksNewRoute
+  WorkTypesWorkTypeIdRoute: typeof WorkTypesWorkTypeIdRoute
+  WorkTypesNewRoute: typeof WorkTypesNewRoute
+  WorkersWorkerIdRoute: typeof WorkersWorkerIdRoute
+  WorkersNewRoute: typeof WorkersNewRoute
+  CompletedWorksIndexRoute: typeof CompletedWorksIndexRoute
+  WorkTypesIndexRoute: typeof WorkTypesIndexRoute
+  WorkersIndexRoute: typeof WorkersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +170,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workers/': {
+      id: '/workers/'
+      path: '/workers'
+      fullPath: '/workers/'
+      preLoaderRoute: typeof WorkersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work-types/': {
+      id: '/work-types/'
+      path: '/work-types'
+      fullPath: '/work-types/'
+      preLoaderRoute: typeof WorkTypesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/completed-works/': {
+      id: '/completed-works/'
+      path: '/completed-works'
+      fullPath: '/completed-works/'
+      preLoaderRoute: typeof CompletedWorksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workers/new': {
+      id: '/workers/new'
+      path: '/workers/new'
+      fullPath: '/workers/new'
+      preLoaderRoute: typeof WorkersNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workers/$workerId': {
+      id: '/workers/$workerId'
+      path: '/workers/$workerId'
+      fullPath: '/workers/$workerId'
+      preLoaderRoute: typeof WorkersWorkerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work-types/new': {
+      id: '/work-types/new'
+      path: '/work-types/new'
+      fullPath: '/work-types/new'
+      preLoaderRoute: typeof WorkTypesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work-types/$workTypeId': {
+      id: '/work-types/$workTypeId'
+      path: '/work-types/$workTypeId'
+      fullPath: '/work-types/$workTypeId'
+      preLoaderRoute: typeof WorkTypesWorkTypeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/completed-works/new': {
+      id: '/completed-works/new'
+      path: '/completed-works/new'
+      fullPath: '/completed-works/new'
+      preLoaderRoute: typeof CompletedWorksNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/completed-works/$completedWorkId': {
+      id: '/completed-works/$completedWorkId'
+      path: '/completed-works/$completedWorkId'
+      fullPath: '/completed-works/$completedWorkId'
+      preLoaderRoute: typeof CompletedWorksCompletedWorkIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompletedWorksCompletedWorkIdRoute: CompletedWorksCompletedWorkIdRoute,
+  CompletedWorksNewRoute: CompletedWorksNewRoute,
+  WorkTypesWorkTypeIdRoute: WorkTypesWorkTypeIdRoute,
+  WorkTypesNewRoute: WorkTypesNewRoute,
+  WorkersWorkerIdRoute: WorkersWorkerIdRoute,
+  WorkersNewRoute: WorkersNewRoute,
+  CompletedWorksIndexRoute: CompletedWorksIndexRoute,
+  WorkTypesIndexRoute: WorkTypesIndexRoute,
+  WorkersIndexRoute: WorkersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

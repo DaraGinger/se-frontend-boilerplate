@@ -5,6 +5,7 @@ import {
 	type UseMutationResult,
 	type UseQueryResult,
 } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import type {
 	CompletedWork,
 	CompletedWorkInput,
@@ -70,10 +71,14 @@ export const useCreateCompletedWork = (): UseMutationResult<
 	CompletedWorkInput
 > => {
 	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
 	return useMutation({
 		mutationFn: createCompletedWork,
-		onSuccess: () => invalidateEntities(queryClient),
+		onSuccess: async () => {
+			await invalidateEntities(queryClient);
+			await navigate({ to: "/completed-works" });
+		},
 	});
 };
 
@@ -83,10 +88,14 @@ export const useUpdateCompletedWork = (): UseMutationResult<
 	{ id: number; data: Partial<CompletedWorkInput> }
 > => {
 	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
 	return useMutation({
 		mutationFn: updateCompletedWork,
-		onSuccess: () => invalidateEntities(queryClient),
+		onSuccess: async () => {
+			await invalidateEntities(queryClient);
+			await navigate({ to: "/completed-works" });
+		},
 	});
 };
 

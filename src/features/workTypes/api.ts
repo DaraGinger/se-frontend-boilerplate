@@ -5,6 +5,7 @@ import {
 	type UseMutationResult,
 	type UseQueryResult,
 } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import type { WorkType, WorkTypeInput } from "@/features/workTypes/types";
 import { invalidateEntities, queryKeys, type ApiResponse } from "@/lib/api";
 import apiClient from "@/lib/axios";
@@ -65,10 +66,14 @@ export const useCreateWorkType = (): UseMutationResult<
 	WorkTypeInput
 > => {
 	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
 	return useMutation({
 		mutationFn: createWorkType,
-		onSuccess: () => invalidateEntities(queryClient),
+		onSuccess: async () => {
+			await invalidateEntities(queryClient);
+			await navigate({ to: "/work-types" });
+		},
 	});
 };
 
@@ -78,10 +83,14 @@ export const useUpdateWorkType = (): UseMutationResult<
 	{ id: number; data: Partial<WorkTypeInput> }
 > => {
 	const queryClient = useQueryClient();
+	const navigate = useNavigate();
 
 	return useMutation({
 		mutationFn: updateWorkType,
-		onSuccess: () => invalidateEntities(queryClient),
+		onSuccess: async () => {
+			await invalidateEntities(queryClient);
+			await navigate({ to: "/work-types" });
+		},
 	});
 };
 
